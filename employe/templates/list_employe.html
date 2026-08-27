@@ -1,0 +1,83 @@
+{%extends 'base.html'%}
+
+{%block content%}
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+            padding: 40px;
+        }
+
+        table {
+            width: 500px;
+            margin: auto;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px #ddd;
+        }
+
+        th {
+            background: #4f46e5;
+            color: white;
+            padding: 15px;
+        }
+
+        td {
+            padding: 15px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+        }
+
+        tr:hover {
+            background: #f0f0ff;
+        }
+    </style>
+</head>
+
+<body>
+    <a href="{%url 'ajouter_employe' %}">Ajouter Un employee</a>
+    <table>
+            <tr>
+                <th>Nom</th>
+                <th>Prenom</th>
+                <th>email</th>
+                <th>numero_telephone</th>
+                <th>Poste</th>
+                <th>date_embauche</th>
+                <th>actions</th>
+            </tr>
+        <tbody>
+            {%for emp in employe%}
+            
+            <tr>
+                <td>{{emp.nom}}</td>
+                <td>{{emp.prenom}}</td>
+                <td>{{emp.email}}</td>
+                <td>{{emp.telephone}}</td>
+                <td>{{emp.poste}}</td>
+                <td>{{emp.date_embauche}}</td>
+                <td>
+                   <a href="{%url 'modifier_empl' emp.id%}">Modifier</a>
+                   <a href="{%url 'sup_empl' emp.id%}">Supprimer</a>
+                   
+                    
+                </td>
+                
+                
+            </tr>
+            {%endfor%}
+        </tbody>
+
+    </table>
+
+</body>
+
+</html>
+
+{%endblock%}

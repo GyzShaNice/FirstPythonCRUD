@@ -1,0 +1,44 @@
+{%extends 'base.html'%}
+
+
+{%block content%}
+    <style>
+  div {
+    width: 350px;
+    margin: 100px auto;
+    padding: 20px;
+    text-align: center;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+  }
+
+  a, button {
+    padding: 8px 15px;
+    margin: 5px;
+    border-radius: 5px;
+    text-decoration: none;
+  }
+
+  a {
+    color: #555;
+    border: 1px solid #ccc;
+  }
+
+  button {
+    color: white;
+    background: #dc3545;
+    border: none;
+  }
+</style>
+
+<div>
+    <p>Êtes-vous sûr de vouloir supprimer {{employe.nom}}?</p>
+
+    <form action="" method="POST">
+        {%csrf_token%}
+        <a href="{%url 'list_employe'%}">Annuler</a>
+        <button type="submit">Oui, Supprimer</button>
+    </form>
+</div>
+
+{%endblock%}
